@@ -1,0 +1,137 @@
+CONTACTOS SEGUROS: GMAIL + AES-128 (Delphi, Windows y Android)
+================================================================
+
+Cómo funciona
+-------------
+1. Login de la app: usuario y contraseña (o huella en Android).
+       Usuario:     (el que configures) (no importan mayúsculas)
+       Contraseña:  (la que configures)
+2. "Iniciar sesión con Google": se abre la página oficial de Google, ahí
+   escribes tu correo y la contraseña de Gmail, das permiso y regresas a
+   la app. Los contactos se cargan solos.
+3. Las notas con ** se encriptan con AES-128. Si escribiste ** en Gmail
+   (web o celular), la app las encripta sola EN GMAIL al cargar.
+4. Al entrar a un contacto protegido: "Mostrar datos protegidos" descifra.
+5. Cuenta > "Cambiar llave privada": la app re-encripta todo en Google y
+   guarda la llave nueva en tu cuenta, así Windows y Android usan la misma.
+
+
+A) PREPARA TUS CONTACTOS (contacts.google.com)
+----------------------------------------------
+1. Crea etiquetas: menú izquierdo > "Crear etiqueta" (ej. Examen).
+2. Al contacto ponle la etiqueta (+ Etiqueta) y en "Notas" escribe:
+       user **[juan]
+       pasw **Abc123.
+   Lo que va después de ** se protege. Lo demás de la nota se ve normal.
+
+
+B) GOOGLE CLOUD (una sola vez)
+------------------------------
+Si ya tienes el proyecto y la People API habilitada, solo haz el paso 3.
+
+1. https://console.cloud.google.com > tu proyecto > People API > Habilitar.
+2. Google Auth Platform (Pantalla de consentimiento):
+     - Público: Interno (cuenta de la escuela) o Externo (Gmail personal;
+       en Externo agrega tu correo en "Usuarios de prueba").
+3. Google Auth Platform > Clientes > + Crear cliente:
+     - Tipo de aplicación:  App de escritorio      <-- IMPORTANTE
+     - Nombre: ContactosGmail Escritorio
+     - Crear. Copia el ID de cliente y el Secreto del cliente.
+   (No necesita URI de redireccionamiento: la app usa http://127.0.0.1.)
+4. Ya NO necesitas el OAuth Playground ni el Refresh Token.
+
+
+C) DELPHI
+---------
+1. File > Open Project > ContactosGmail.dpr
+2. En uMain.pas pega los datos del cliente "App de escritorio":
+     GOOGLE_CLIENT_ID     = '....apps.googleusercontent.com';
+     GOOGLE_CLIENT_SECRET = 'GOCSPX-....';
+3. Android: Project > Options > Application > Uses Permissions:
+     - Internet (ya viene activado)
+     - Use biometric (y "Use fingerprint" si aparece) para la huella
+4. Si cambias entre Windows y Android: Project > Options > Building >
+   Delphi Compiler > All configurations - All platforms >
+   Unit output directory y Output directory = .\$(Platform)\$(Config)
+5. Save All > F9.
+
+
+INICIAR SESIÓN CON GOOGLE
+-------------------------
+- Windows: se abre tu navegador. Inicia sesión y regresa a la app.
+- Android: se abre Chrome. Inicia sesión, cuando diga "Listo" regresa a
+  la app (botón de apps recientes o atrás).
+- Si el navegador ya tenía tu cuenta abierta, Google puede no pedir la
+  contraseña otra vez (solo elegir la cuenta). Para que la pida, cierra la
+  sesión de Google en el navegador.
+- Mientras la app esté abierta no vuelve a pedirla; al "Cerrar sesión" sí.
+
+
+PANTALLAS
+---------
+Mis contactos (fondo negro):
+  - "Hola, <nombre>", Actualizar, buscador y chips de etiquetas.
+  - Protegidos: franja morada, candado e insignia "Protegido".
+  - Barra de abajo: Contactos · Protegidos · Nuevo · Cuenta.
+Ficha del contacto: teléfono, correo, notas cifradas y
+  "Mostrar datos protegidos". "< Volver" o botón atrás de Android.
+Nuevo: crea el contacto en Google; con "Cifrar datos **" activado se
+  guarda ya encriptado.
+Cuenta: tu correo de Google, resumen, Actualizar, CAMBIAR LLAVE PRIVADA y
+  Cerrar sesión.
+
+
+CAMBIAR LA LLAVE PRIVADA
+------------------------
+Cuenta > Cambiar llave privada:
+  - Escribe la llave nueva dos veces y la contraseña de la app.
+  - No necesitas recordar la llave anterior: la app la tiene en memoria.
+  - La app descifra cada nota protegida con la llave anterior, la vuelve
+    a cifrar con la nueva y la guarda en Google.
+  - La llave nueva se guarda cifrada en el contacto
+    "Contactos Seguros - configuracion (no borrar)". No lo borres: es
+    lo que permite que Windows y Android usen la misma llave.
+    (La app no lo muestra en la lista.)
+
+
+SEGURIDAD
+---------
+- La contraseña de Gmail se escribe solo en la página de Google; la app
+  nunca la ve (OAuth 2.0 con PKCE).
+- En el código no están la contraseña de la app ni la llave privada:
+    HUELLA_USUARIO = PBKDF2-HMAC-SHA256 del usuario + contraseña
+    CLAVE_ENVUELTA = llave AES inicial cifrada con una llave que solo sale
+                     del usuario + contraseña correctos.
+- La llave AES y los tokens de Google solo viven en memoria.
+- AES-128 CBC + PKCS#7, IV aleatorio; el dato se guarda como
+  Base64(IV + datos cifrados).
+- uAES128.pas y uSeguridad.pas están probadas contra los vectores
+  oficiales (FIPS-197, PBKDF2) y contra Python.
+
+Cambiar usuario o contraseña de la app:
+  pip install cryptography
+  python cambiar_usuario.py "TU USUARIO" TU_CONTRASENA TU_LLAVE_PRIVADA
+  Copia las 2 líneas que imprime en uMain.pas.
+
+
+SI ALGO FALLA
+-------------
+- "redirect_uri_mismatch" o "invalid_client": el cliente no es de tipo
+  "App de escritorio" o el ID/secreto no coinciden.
+- "access_denied" / "acceso bloqueado": en Externo agrega tu correo como
+  usuario de prueba; en Interno usa la cuenta de la escuela.
+- "No se pudo abrir un puerto local": cierra otras copias de la app.
+- Una nota dice "Algunos datos se cifraron con otra llave": esa nota se
+  cifró con una llave diferente a la actual.
+
+== NOVEDADES v9 ==
+* Google va directo a tu correo (GOOGLE_CORREO en uMain.pas) y solo pide
+  la contrasena. Si el navegador ya tiene la sesion de Gmail abierta, Google
+  no la vuelve a pedir; para que la pida, cierra sesion de Gmail en el
+  navegador o usa una ventana de incognito.
+* El Client ID debe ser de tipo "App de escritorio" (si no: redirect_uri_mismatch).
+* Codigo de recuperacion: la primera vez que entras y conectas Google, la app
+  te muestra un codigo (ABCD-EFGH-JKLM-NPQR). Anotalo.
+  En el login: "Olvidaste tu contrasena?" -> usuario, codigo y contrasena nueva.
+  La contrasena nueva se copia a tus otros equipos al conectar Google.
+  En Cuenta: "Nuevo codigo de recuperacion" crea otro (el anterior deja de servir).

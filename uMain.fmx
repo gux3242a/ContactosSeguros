@@ -1,0 +1,1502 @@
+﻿object frmMain: TfrmMain
+  Left = 0
+  Top = 0
+  Caption = 'Contactos seguros'
+  ClientHeight = 720
+  ClientWidth = 400
+  Fill.Color = xFF0E0E10
+  Fill.Kind = Solid
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  OnKeyUp = FormKeyUp
+  OnResize = FormResize
+  DesignerMasterStyle = 0
+  object layLogin: TLayout
+    Align = Client
+    Size.Width = 400.000000000000000000
+    Size.Height = 720.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object recFondoLogin: TRectangle
+      Align = Contents
+      Fill.Color = xFF1F3B63
+      HitTest = False
+      Size.Width = 400.000000000000000000
+      Size.Height = 720.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+    end
+    object recTarjetaLogin: TRectangle
+      Align = Center
+      Fill.Color = claWhite
+      Padding.Left = 24.000000000000000000
+      Padding.Top = 24.000000000000000000
+      Padding.Right = 24.000000000000000000
+      Padding.Bottom = 24.000000000000000000
+      Size.Width = 330.000000000000000000
+      Size.Height = 640.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 18.000000000000000000
+      YRadius = 18.000000000000000000
+      object pthCandado: TPath
+        Align = Top
+        Fill.Color = xFF1F3B63
+        HitTest = False
+        Margins.Left = 110.000000000000000000
+        Margins.Right = 110.000000000000000000
+        Position.X = 134.000000000000000000
+        Position.Y = 24.000000000000000000
+        Size.Width = 62.000000000000000000
+        Size.Height = 62.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        WrapMode = Fit
+      end
+      object lblTituloLogin: TLabel
+        Align = Top
+        StyledSettings = [Family]
+        Margins.Top = 14.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 100.000000000000000000
+        Size.Width = 282.000000000000000000
+        Size.Height = 34.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 22.000000000000000000
+        TextSettings.FontColor = xFF1F3B63
+        TextSettings.HorzAlign = Center
+        Text = 'Contactos seguros'
+        TabOrder = 0
+      end
+      object lblSubLogin: TLabel
+        Align = Top
+        StyledSettings = [Family, Style]
+        Position.X = 24.000000000000000000
+        Position.Y = 134.000000000000000000
+        Size.Width = 282.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 14.000000000000000000
+        TextSettings.FontColor = xFF5F6B7A
+        TextSettings.HorzAlign = Center
+        TextSettings.WordWrap = True
+        Text = 'Introduce tu usuario y contrase'#241'a'
+        TabOrder = 1
+      end
+      object edtUsuario: TEdit
+        Touch.InteractiveGestures = [LongTap, DoubleTap]
+        Align = Top
+        Margins.Top = 18.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 180.000000000000000000
+        Size.Width = 282.000000000000000000
+        Size.Height = 46.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 5
+        TextPrompt = 'Usuario'
+      end
+      object edtLlave: TEdit
+        Touch.InteractiveGestures = [LongTap, DoubleTap]
+        Align = Top
+        Margins.Top = 10.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 236.000000000000000000
+        Size.Width = 282.000000000000000000
+        Size.Height = 46.000000000000000000
+        Size.PlatformDefault = False
+        Password = True
+        TabOrder = 2
+        TextPrompt = 'Contrase'#241'a'
+        OnKeyDown = edtLlaveKeyDown
+        object PasswordEditButton1: TPasswordEditButton
+          CanFocus = False
+          Cursor = crArrow
+          Size.Width = 34.000000000000000000
+          Size.Height = 42.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+        end
+      end
+      object chkVerPass: TCheckBox
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 290.000000000000000000
+        Size.Width = 282.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 8
+        Text = 'Mostrar contrase'#241'a'
+        OnChange = chkVerPassChange
+      end
+      object btnEntrar: TButton
+        Align = Top
+        Margins.Top = 16.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 300.000000000000000000
+        Size.Width = 282.000000000000000000
+        Size.Height = 48.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Text = 'Entrar'
+        OnClick = btnEntrarClick
+      end
+      object btnHuella: TButton
+        Align = Top
+        Margins.Top = 10.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 358.000000000000000000
+        Size.Width = 282.000000000000000000
+        Size.Height = 48.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 6
+        Text = 'Entrar con huella'
+        OnClick = btnHuellaClick
+      end
+      object lblErrorLogin: TLabel
+        Align = Top
+        StyledSettings = [Family, Size, Style]
+        Margins.Top = 12.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 420.000000000000000000
+        Size.Width = 282.000000000000000000
+        Size.Height = 44.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.FontColor = xFFC62828
+        TextSettings.HorzAlign = Center
+        TextSettings.WordWrap = True
+        TabOrder = 4
+      end
+      object btnOlvide: TButton
+        Align = Top
+        Margins.Top = 4.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 480.000000000000000000
+        Size.Width = 282.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 7
+        Text = #191'Olvidaste tu contrase'#241'a?'
+        OnClick = btnOlvideClick
+      end
+    end
+  end
+  object layApp: TLayout
+    Align = Client
+    Size.Width = 400.000000000000000000
+    Size.Height = 720.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    Visible = False
+    object recHeader: TRectangle
+      Align = Top
+      Corners = [BottomLeft, BottomRight]
+      Fill.Color = xFF173A7A
+      Padding.Left = 16.000000000000000000
+      Padding.Top = 14.000000000000000000
+      Padding.Right = 16.000000000000000000
+      Padding.Bottom = 16.000000000000000000
+      Size.Width = 400.000000000000000000
+      Size.Height = 170.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 22.000000000000000000
+      YRadius = 22.000000000000000000
+      object layHeaderTop: TLayout
+        Align = Top
+        Position.X = 16.000000000000000000
+        Position.Y = 14.000000000000000000
+        Size.Width = 368.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        object lblHola: TLabel
+          Align = Client
+          StyledSettings = [Family, Style]
+          Size.Width = 268.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 13.000000000000000000
+          TextSettings.FontColor = xFFC9D6EE
+          Text = 'Hola'
+          TabOrder = 0
+        end
+        object btnSalirHeader: TButton
+          Align = Right
+          Margins.Right = 6.000000000000000000
+          Position.X = 196.000000000000000000
+          Size.Width = 66.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Text = 'Salir'
+          OnClick = btnSalirClick
+        end
+        object btnCargar: TButton
+          Align = Right
+          Position.X = 268.000000000000000000
+          Size.Width = 100.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = 'Actualizar'
+          OnClick = btnCargarClick
+        end
+      end
+      object lblTituloApp: TLabel
+        Align = Top
+        StyledSettings = [Family, Style]
+        Margins.Top = 4.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 50.000000000000000000
+        Size.Width = 368.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 24.000000000000000000
+        TextSettings.FontColor = claWhite
+        Text = 'Mis contactos'
+        TabOrder = 1
+      end
+      object recBuscar: TRectangle
+        Align = Top
+        Fill.Color = xFF0E0E10
+        Margins.Top = 10.000000000000000000
+        Padding.Left = 14.000000000000000000
+        Padding.Right = 10.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 100.000000000000000000
+        Size.Width = 368.000000000000000000
+        Size.Height = 44.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        XRadius = 12.000000000000000000
+        YRadius = 12.000000000000000000
+        object edtBuscar: TEdit
+          Touch.InteractiveGestures = [LongTap, DoubleTap]
+          Align = Client
+          StyleLookup = 'transparentedit'
+          StyledSettings = [Family, Style]
+          Size.Width = 344.000000000000000000
+          Size.Height = 44.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          TextSettings.Font.Size = 15.000000000000000000
+          TextSettings.FontColor = xFFF2F2F2
+          TextPrompt = 'Buscar por nombre'
+          OnChangeTracking = edtBuscarChangeTracking
+        end
+      end
+    end
+    object hsbChips: THorzScrollBox
+      Align = Top
+      Padding.Left = 12.000000000000000000
+      Padding.Top = 12.000000000000000000
+      Padding.Right = 12.000000000000000000
+      Padding.Bottom = 6.000000000000000000
+      Position.Y = 170.000000000000000000
+      Size.Width = 400.000000000000000000
+      Size.Height = 52.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+    end
+    object lblEstado: TLabel
+      Align = Top
+      StyledSettings = [Family, Size, Style]
+      Margins.Left = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Position.Y = 222.000000000000000000
+      Size.Width = 384.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.FontColor = xFF9A9AA2
+      TabOrder = 2
+    end
+    object recNav: TRectangle
+      Align = Bottom
+      Fill.Color = xFF141416
+      Position.Y = 654.000000000000000000
+      Size.Width = 400.000000000000000000
+      Size.Height = 66.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Color = xFF26262B
+      Sides = [Top]
+      object layNavContactos: TLayout
+        Align = Left
+        Cursor = crHandPoint
+        HitTest = True
+        Padding.Top = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 66.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 0
+        TabOrder = 0
+        OnClick = NavClick
+        object pthNavContactos: TPath
+          Align = Top
+          Fill.Color = xFF9A9AA2
+          HitTest = False
+          Position.Y = 8.000000000000000000
+          Size.Width = 100.000000000000000000
+          Size.Height = 26.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+          WrapMode = Fit
+        end
+        object lblNavContactos: TLabel
+          Align = Top
+          StyledSettings = [Family, Style]
+          Margins.Top = 2.000000000000000000
+          Position.Y = 36.000000000000000000
+          Size.Width = 100.000000000000000000
+          Size.Height = 18.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 11.000000000000000000
+          TextSettings.FontColor = xFF9A9AA2
+          TextSettings.HorzAlign = Center
+          Text = 'Contactos'
+          TabOrder = 0
+        end
+      end
+      object layNavProtegidos: TLayout
+        Align = Left
+        Cursor = crHandPoint
+        HitTest = True
+        Padding.Top = 8.000000000000000000
+        Position.X = 100.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 66.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        TabOrder = 1
+        OnClick = NavClick
+        object pthNavProtegidos: TPath
+          Align = Top
+          Fill.Color = xFF9A9AA2
+          HitTest = False
+          Position.Y = 8.000000000000000000
+          Size.Width = 100.000000000000000000
+          Size.Height = 26.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+          WrapMode = Fit
+        end
+        object lblNavProtegidos: TLabel
+          Align = Top
+          StyledSettings = [Family, Style]
+          Margins.Top = 2.000000000000000000
+          Position.Y = 36.000000000000000000
+          Size.Width = 100.000000000000000000
+          Size.Height = 18.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 11.000000000000000000
+          TextSettings.FontColor = xFF9A9AA2
+          TextSettings.HorzAlign = Center
+          Text = 'Protegidos'
+          TabOrder = 0
+        end
+      end
+      object layNavNuevo: TLayout
+        Align = Left
+        Cursor = crHandPoint
+        HitTest = True
+        Padding.Top = 8.000000000000000000
+        Position.X = 200.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 66.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 2
+        TabOrder = 2
+        OnClick = NavClick
+        object pthNavNuevo: TPath
+          Align = Top
+          Fill.Color = xFF9A9AA2
+          HitTest = False
+          Position.Y = 8.000000000000000000
+          Size.Width = 100.000000000000000000
+          Size.Height = 26.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+          WrapMode = Fit
+        end
+        object lblNavNuevo: TLabel
+          Align = Top
+          StyledSettings = [Family, Style]
+          Margins.Top = 2.000000000000000000
+          Position.Y = 36.000000000000000000
+          Size.Width = 100.000000000000000000
+          Size.Height = 18.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 11.000000000000000000
+          TextSettings.FontColor = xFF9A9AA2
+          TextSettings.HorzAlign = Center
+          Text = 'Nuevo'
+          TabOrder = 0
+        end
+      end
+      object layNavCuenta: TLayout
+        Align = Left
+        Cursor = crHandPoint
+        HitTest = True
+        Padding.Top = 8.000000000000000000
+        Position.X = 300.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 66.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 3
+        TabOrder = 3
+        OnClick = NavClick
+        object pthNavCuenta: TPath
+          Align = Top
+          Fill.Color = xFF9A9AA2
+          HitTest = False
+          Position.Y = 8.000000000000000000
+          Size.Width = 100.000000000000000000
+          Size.Height = 26.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+          WrapMode = Fit
+        end
+        object lblNavCuenta: TLabel
+          Align = Top
+          StyledSettings = [Family, Style]
+          Margins.Top = 2.000000000000000000
+          Position.Y = 36.000000000000000000
+          Size.Width = 100.000000000000000000
+          Size.Height = 18.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 11.000000000000000000
+          TextSettings.FontColor = xFF9A9AA2
+          TextSettings.HorzAlign = Center
+          Text = 'Cuenta'
+          TabOrder = 0
+        end
+      end
+    end
+    object vsbContactos: TVertScrollBox
+      Align = Client
+      Padding.Left = 12.000000000000000000
+      Padding.Top = 6.000000000000000000
+      Padding.Right = 12.000000000000000000
+      Padding.Bottom = 12.000000000000000000
+      Size.Width = 400.000000000000000000
+      Size.Height = 410.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+    end
+    object layCuenta: TLayout
+      Align = Client
+      Padding.Left = 16.000000000000000000
+      Padding.Top = 16.000000000000000000
+      Padding.Right = 16.000000000000000000
+      Size.Width = 400.000000000000000000
+      Size.Height = 410.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      Visible = False
+      object recCuenta: TRectangle
+        Align = Top
+        Fill.Color = xFF1C1C1F
+        Padding.Left = 16.000000000000000000
+        Padding.Top = 16.000000000000000000
+        Padding.Right = 16.000000000000000000
+        Padding.Bottom = 16.000000000000000000
+        Size.Width = 368.000000000000000000
+        Size.Height = 250.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        XRadius = 18.000000000000000000
+        YRadius = 18.000000000000000000
+        object cirCuenta: TCircle
+          Align = Top
+          Fill.Color = xFF2F6FDB
+          HitTest = False
+          Margins.Left = 128.000000000000000000
+          Margins.Right = 128.000000000000000000
+          Position.X = 144.000000000000000000
+          Position.Y = 16.000000000000000000
+          Size.Width = 80.000000000000000000
+          Size.Height = 80.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+          object lblCuentaIni: TLabel
+            Align = Client
+            StyledSettings = [Family, Style]
+            Size.Width = 80.000000000000000000
+            Size.Height = 80.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 34.000000000000000000
+            TextSettings.FontColor = claWhite
+            TextSettings.HorzAlign = Center
+            Text = 'J'
+            TabOrder = 0
+          end
+        end
+        object lblCuentaNombre: TLabel
+          Align = Top
+          StyledSettings = [Family, Style]
+          Margins.Top = 10.000000000000000000
+          Position.Y = 106.000000000000000000
+          Size.Width = 336.000000000000000000
+          Size.Height = 30.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 20.000000000000000000
+          TextSettings.FontColor = xFFF2F2F2
+          TextSettings.HorzAlign = Center
+          Text = 'Usuario'
+          TabOrder = 1
+        end
+        object lblCuentaInfo: TLabel
+          Align = Top
+          StyledSettings = [Family, Size, Style]
+          Margins.Top = 8.000000000000000000
+          Position.Y = 144.000000000000000000
+          Size.Width = 336.000000000000000000
+          Size.Height = 90.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.FontColor = xFF9A9AA2
+          TextSettings.HorzAlign = Center
+          TextSettings.VertAlign = Leading
+          TextSettings.WordWrap = True
+          TabOrder = 2
+        end
+      end
+      object btnActualizarCuenta: TButton
+        Align = Top
+        Margins.Top = 16.000000000000000000
+        Position.Y = 282.000000000000000000
+        Size.Width = 368.000000000000000000
+        Size.Height = 46.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Text = 'Actualizar contactos'
+        OnClick = btnCargarClick
+      end
+      object btnCambiarLlave: TButton
+        Align = Top
+        Margins.Top = 10.000000000000000000
+        Position.Y = 334.000000000000000000
+        Size.Width = 368.000000000000000000
+        Size.Height = 46.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Text = 'Cambiar llave privada'
+        OnClick = btnCambiarLlaveClick
+      end
+      object btnNuevoCodigo: TButton
+        Align = Top
+        Margins.Top = 10.000000000000000000
+        Position.Y = 386.000000000000000000
+        Size.Width = 368.000000000000000000
+        Size.Height = 46.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 4
+        Text = 'Nuevo c'#243'digo de recuperaci'#243'n'
+        OnClick = btnNuevoCodigoClick
+      end
+      object btnSalir: TButton
+        Align = Top
+        Margins.Top = 10.000000000000000000
+        Position.Y = 444.000000000000000000
+        Size.Width = 368.000000000000000000
+        Size.Height = 46.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Text = 'Cerrar sesi'#243'n'
+        OnClick = btnSalirClick
+      end
+    end
+  end
+  object layDetalle: TLayout
+    Align = Client
+    Size.Width = 400.000000000000000000
+    Size.Height = 720.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 3
+    Visible = False
+    object layTopDet: TLayout
+      Align = Top
+      Padding.Left = 12.000000000000000000
+      Padding.Top = 12.000000000000000000
+      Size.Width = 400.000000000000000000
+      Size.Height = 60.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      object btnVolver: TButton
+        Align = Left
+        Margins.Top = 4.000000000000000000
+        Margins.Bottom = 4.000000000000000000
+        Position.X = 12.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = '< Volver'
+        OnClick = btnVolverClick
+      end
+      object btnEditarDet: TButton
+        Align = Right
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 12.000000000000000000
+        Margins.Bottom = 4.000000000000000000
+        Position.X = 288.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Text = 'Editar'
+        OnClick = btnEditarDetClick
+      end
+    end
+    object vsbDetalle: TVertScrollBox
+      Align = Client
+      Padding.Left = 16.000000000000000000
+      Padding.Right = 16.000000000000000000
+      Padding.Bottom = 24.000000000000000000
+      Size.Width = 400.000000000000000000
+      Size.Height = 660.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object layAvatarDet: TLayout
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 368.000000000000000000
+        Size.Height = 120.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        object cirAvatarDet: TCircle
+          Align = Center
+          Fill.Color = xFF3D7EEA
+          HitTest = False
+          Size.Width = 112.000000000000000000
+          Size.Height = 112.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+          object lblInicialDet: TLabel
+            Align = Client
+            StyledSettings = [Family, Style]
+            Size.Width = 112.000000000000000000
+            Size.Height = 112.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 48.000000000000000000
+            TextSettings.FontColor = claWhite
+            TextSettings.HorzAlign = Center
+            Text = 'A'
+            TabOrder = 0
+          end
+          object pthCandadoDet: TPath
+            Align = Center
+            Fill.Color = claWhite
+            HitTest = False
+            Size.Width = 52.000000000000000000
+            Size.Height = 52.000000000000000000
+            Size.PlatformDefault = False
+            Stroke.Kind = None
+            Visible = False
+            WrapMode = Fit
+          end
+        end
+      end
+      object lblNombreDet: TLabel
+        Align = Top
+        StyledSettings = [Family, Style]
+        Margins.Top = 12.000000000000000000
+        Position.Y = 140.000000000000000000
+        Size.Width = 368.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 26.000000000000000000
+        TextSettings.FontColor = xFFF2F2F2
+        TextSettings.HorzAlign = Center
+        Text = 'Nombre'
+        TabOrder = 1
+      end
+      object lblEstadoDet: TLabel
+        Align = Top
+        StyledSettings = [Family, Size, Style]
+        Position.Y = 176.000000000000000000
+        Size.Width = 368.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.FontColor = xFF9A9AA2
+        TextSettings.HorzAlign = Center
+        Text = 'Estado'
+        TabOrder = 2
+      end
+      object recInfoDet: TRectangle
+        Align = Top
+        Fill.Color = xFF1C1C1F
+        Margins.Top = 20.000000000000000000
+        Padding.Left = 16.000000000000000000
+        Padding.Top = 14.000000000000000000
+        Padding.Right = 16.000000000000000000
+        Padding.Bottom = 14.000000000000000000
+        Position.Y = 220.000000000000000000
+        Size.Width = 368.000000000000000000
+        Size.Height = 120.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        XRadius = 16.000000000000000000
+        YRadius = 16.000000000000000000
+        object lblInfoDet: TLabel
+          Align = Top
+          StyledSettings = [Family, Style]
+          Size.Width = 336.000000000000000000
+          Size.Height = 90.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 16.000000000000000000
+          TextSettings.FontColor = xFFF2F2F2
+          TextSettings.VertAlign = Leading
+          TextSettings.WordWrap = True
+          TabOrder = 0
+        end
+      end
+      object recNotasDet: TRectangle
+        Align = Top
+        Fill.Color = xFF1C1C1F
+        Margins.Top = 14.000000000000000000
+        Padding.Left = 16.000000000000000000
+        Padding.Top = 14.000000000000000000
+        Padding.Right = 16.000000000000000000
+        Padding.Bottom = 14.000000000000000000
+        Position.Y = 360.000000000000000000
+        Size.Width = 368.000000000000000000
+        Size.Height = 200.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        XRadius = 16.000000000000000000
+        YRadius = 16.000000000000000000
+        object lblNotasTit: TLabel
+          Align = Top
+          StyledSettings = [Family, Size, Style]
+          Size.Width = 336.000000000000000000
+          Size.Height = 26.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.FontColor = xFF9A9AA2
+          Text = 'Notas'
+          TabOrder = 0
+        end
+        object lblNotasDet: TLabel
+          Align = Top
+          StyledSettings = [Family, Style]
+          Position.Y = 26.000000000000000000
+          Size.Width = 336.000000000000000000
+          Size.Height = 80.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 16.000000000000000000
+          TextSettings.FontColor = xFFF2F2F2
+          TextSettings.VertAlign = Leading
+          TextSettings.WordWrap = True
+          TabOrder = 1
+        end
+        object btnMostrarDet: TButton
+          Align = Top
+          Margins.Top = 12.000000000000000000
+          Position.Y = 118.000000000000000000
+          Size.Width = 336.000000000000000000
+          Size.Height = 46.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Text = 'Mostrar datos protegidos'
+          OnClick = btnMostrarDetClick
+        end
+      end
+    end
+  end
+  object layNuevo: TLayout
+    Align = Client
+    Size.Width = 400.000000000000000000
+    Size.Height = 720.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 2
+    Visible = False
+    object recEncNuevo: TRectangle
+      Align = Top
+      Fill.Color = xFF1F3B63
+      Padding.Left = 16.000000000000000000
+      Padding.Top = 10.000000000000000000
+      Padding.Right = 16.000000000000000000
+      Padding.Bottom = 10.000000000000000000
+      Size.Width = 400.000000000000000000
+      Size.Height = 60.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      object lblTituloNuevo: TLabel
+        Align = Client
+        StyledSettings = [Family, Style]
+        Size.Width = 368.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 19.000000000000000000
+        TextSettings.FontColor = claWhite
+        Text = 'Nuevo contacto'
+        TabOrder = 0
+      end
+    end
+    object vsbNuevo: TVertScrollBox
+      Align = Client
+      Padding.Left = 12.000000000000000000
+      Padding.Top = 4.000000000000000000
+      Padding.Right = 12.000000000000000000
+      Padding.Bottom = 16.000000000000000000
+      Size.Width = 400.000000000000000000
+      Size.Height = 660.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+          object edtNombre: TEdit
+            Touch.InteractiveGestures = [LongTap, DoubleTap]
+            Align = Top
+            Margins.Top = 10.000000000000000000
+            Position.Y = 10.000000000000000000
+            Size.Width = 376.000000000000000000
+            Size.Height = 44.000000000000000000
+            Size.PlatformDefault = False
+            TextPrompt = 'Nombre *'
+          end
+          object edtApellido: TEdit
+            Touch.InteractiveGestures = [LongTap, DoubleTap]
+            Align = Top
+            Margins.Top = 10.000000000000000000
+            Position.Y = 64.000000000000000000
+            Size.Width = 376.000000000000000000
+            Size.Height = 44.000000000000000000
+            Size.PlatformDefault = False
+            TextPrompt = 'Apellido'
+          end
+          object edtTelefono: TEdit
+            Touch.InteractiveGestures = [LongTap, DoubleTap]
+            Align = Top
+            Margins.Top = 10.000000000000000000
+            Position.Y = 118.000000000000000000
+            Size.Width = 376.000000000000000000
+            Size.Height = 44.000000000000000000
+            Size.PlatformDefault = False
+            KeyboardType = PhonePad
+            TextPrompt = 'Tel'#233'fono'
+          end
+          object edtCorreo: TEdit
+            Touch.InteractiveGestures = [LongTap, DoubleTap]
+            Align = Top
+            Margins.Top = 10.000000000000000000
+            Position.Y = 172.000000000000000000
+            Size.Width = 376.000000000000000000
+            Size.Height = 44.000000000000000000
+            Size.PlatformDefault = False
+            KeyboardType = EmailAddress
+            TextPrompt = 'Correo'
+          end
+          object lblEtiquetaNuevo: TLabel
+            Align = Top
+            StyledSettings = [Family, Size, Style]
+            Margins.Top = 12.000000000000000000
+            Position.Y = 226.000000000000000000
+            Size.Width = 376.000000000000000000
+            Size.Height = 20.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.FontColor = xFF9A9AA2
+            Text = 'Etiqueta'
+          end
+          object cmbEtiquetaNuevo: TComboBox
+            Align = Top
+            Margins.Top = 4.000000000000000000
+            Position.Y = 250.000000000000000000
+            Size.Width = 376.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+          end
+          object lblNotaNuevo: TLabel
+            Align = Top
+            StyledSettings = [Family, Size, Style]
+            Margins.Top = 12.000000000000000000
+            Position.Y = 300.000000000000000000
+            Size.Width = 376.000000000000000000
+            Size.Height = 36.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.FontColor = xFF9A9AA2
+            TextSettings.WordWrap = True
+            Text = 'Notas (lo que va despu'#233's de ** se protege, ej.:  user **[juan])'
+          end
+          object memNota: TMemo
+            Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+            TextSettings.WordWrap = True
+            Align = Top
+            Margins.Top = 4.000000000000000000
+            Position.Y = 340.000000000000000000
+            Size.Width = 376.000000000000000000
+            Size.Height = 110.000000000000000000
+            Size.PlatformDefault = False
+          end
+          object chkCifrar: TCheckBox
+            Align = Top
+            Margins.Top = 12.000000000000000000
+            Position.Y = 460.000000000000000000
+            Size.Width = 376.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            IsChecked = True
+            StyledSettings = [Family, Size, Style]
+            TextSettings.FontColor = claWhite
+            Text = 'Cifrar datos ** antes de guardar en Gmail'
+          end
+          object btnGuardar: TButton
+            Align = Top
+            Margins.Top = 16.000000000000000000
+            Position.Y = 500.000000000000000000
+            Size.Width = 376.000000000000000000
+            Size.Height = 48.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Guardar en Google'
+            OnClick = btnGuardarClick
+          end
+          object btnCancelar: TButton
+            Align = Top
+            Margins.Top = 10.000000000000000000
+            Position.Y = 560.000000000000000000
+            Size.Width = 376.000000000000000000
+            Size.Height = 44.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Cancelar'
+            OnClick = btnCancelarClick
+          end
+    end
+  end
+  object layGoogle: TLayout
+    Align = Client
+    Size.Width = 400.000000000000000000
+    Size.Height = 720.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 5
+    Visible = False
+    object recFondoGoogle: TRectangle
+      Align = Contents
+      Fill.Color = xFF0E0E10
+      HitTest = False
+      Size.Width = 400.000000000000000000
+      Size.Height = 720.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+    end
+    object recTarjetaGoogle: TRectangle
+      Align = Center
+      Fill.Color = xFF1C1C1F
+      Padding.Left = 24.000000000000000000
+      Padding.Top = 24.000000000000000000
+      Padding.Right = 24.000000000000000000
+      Padding.Bottom = 24.000000000000000000
+      Size.Width = 340.000000000000000000
+      Size.Height = 470.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 18.000000000000000000
+      YRadius = 18.000000000000000000
+      object cirGoogle: TCircle
+        Align = Top
+        Fill.Color = claWhite
+        HitTest = False
+        Margins.Left = 116.000000000000000000
+        Margins.Right = 116.000000000000000000
+        Position.X = 140.000000000000000000
+        Position.Y = 24.000000000000000000
+        Size.Width = 60.000000000000000000
+        Size.Height = 60.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object lblGoogleLogo: TLabel
+          Align = Client
+          StyledSettings = [Family, Style]
+          Size.Width = 60.000000000000000000
+          Size.Height = 60.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 32.000000000000000000
+          TextSettings.FontColor = xFF4285F4
+          TextSettings.HorzAlign = Center
+          Text = 'G'
+          TabOrder = 0
+        end
+      end
+      object lblGoogleTit: TLabel
+        Align = Top
+        StyledSettings = [Family, Style]
+        Margins.Top = 16.000000000000000000
+        Position.Y = 100.000000000000000000
+        Size.Width = 292.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 20.000000000000000000
+        TextSettings.FontColor = xFFF2F2F2
+        TextSettings.HorzAlign = Center
+        Text = 'Conecta tu cuenta de Google'
+        TabOrder = 1
+      end
+      object lblGoogleSub: TLabel
+        Align = Top
+        StyledSettings = [Family, Size, Style]
+        Margins.Top = 6.000000000000000000
+        Position.Y = 138.000000000000000000
+        Size.Width = 292.000000000000000000
+        Size.Height = 66.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.FontColor = xFF9A9AA2
+        TextSettings.HorzAlign = Center
+        TextSettings.VertAlign = Leading
+        TextSettings.WordWrap = True
+        Text = 'Se abrir'#225' la p'#225'gina de Google para que escribas tu correo y tu contrase'#241'a. Despu'#233's regresa a la app y ver'#225's tus contactos.'
+        TabOrder = 2
+      end
+      object btnGoogle: TButton
+        Align = Top
+        Margins.Top = 16.000000000000000000
+        Position.Y = 220.000000000000000000
+        Size.Width = 292.000000000000000000
+        Size.Height = 50.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Text = 'Iniciar sesi'#243'n con Google'
+        OnClick = btnGoogleClick
+      end
+      object lblGoogleEstado: TLabel
+        Align = Top
+        StyledSettings = [Family, Size, Style]
+        Margins.Top = 14.000000000000000000
+        Position.Y = 284.000000000000000000
+        Size.Width = 292.000000000000000000
+        Size.Height = 80.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.FontColor = xFF5B9BFF
+        TextSettings.HorzAlign = Center
+        TextSettings.VertAlign = Leading
+        TextSettings.WordWrap = True
+        TabOrder = 4
+      end
+      object btnGoogleSalir: TButton
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.Y = 372.000000000000000000
+        Size.Width = 292.000000000000000000
+        Size.Height = 44.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 5
+        Text = 'Cerrar sesi'#243'n de la app'
+        OnClick = btnSalirClick
+      end
+    end
+  end
+  object layLlave: TLayout
+    Align = Client
+    Size.Width = 400.000000000000000000
+    Size.Height = 720.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 6
+    Visible = False
+    object recEncLlave: TRectangle
+      Align = Top
+      Fill.Color = xFF173A7A
+      Padding.Left = 16.000000000000000000
+      Padding.Top = 10.000000000000000000
+      Padding.Right = 16.000000000000000000
+      Padding.Bottom = 10.000000000000000000
+      Size.Width = 400.000000000000000000
+      Size.Height = 60.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      object lblTituloLlave: TLabel
+        Align = Client
+        StyledSettings = [Family, Style]
+        Size.Width = 368.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 19.000000000000000000
+        TextSettings.FontColor = claWhite
+        Text = 'Cambiar llave privada'
+        TabOrder = 0
+      end
+    end
+    object vsbLlave: TVertScrollBox
+      Align = Client
+      Padding.Left = 16.000000000000000000
+      Padding.Top = 8.000000000000000000
+      Padding.Right = 16.000000000000000000
+      Padding.Bottom = 16.000000000000000000
+      Size.Width = 400.000000000000000000
+      Size.Height = 660.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object lblLlaveInfo: TLabel
+        Align = Top
+        StyledSettings = [Family, Size, Style]
+        Margins.Top = 8.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 368.000000000000000000
+        Size.Height = 84.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.FontColor = xFF9A9AA2
+        TextSettings.VertAlign = Leading
+        TextSettings.WordWrap = True
+        Text = 'La app vuelve a encriptar en Google todas tus notas protegidas con la llave nueva y la guarda en tu cuenta, as'#237' Windows y Android usan la misma. No necesitas recordar la llave anterior.'
+        TabOrder = 0
+      end
+        object edtLlaveNueva: TEdit
+          Touch.InteractiveGestures = [LongTap, DoubleTap]
+          Align = Top
+          Margins.Top = 10.000000000000000000
+          Position.Y = 100.000000000000000000
+          Size.Width = 368.000000000000000000
+          Size.Height = 46.000000000000000000
+          Size.PlatformDefault = False
+          Password = True
+          TextPrompt = 'Llave nueva (m'#237'nimo 6 caracteres)'
+          object PasswordEditButton2: TPasswordEditButton
+            CanFocus = False
+            Cursor = crArrow
+            Size.Width = 34.000000000000000000
+            Size.Height = 42.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+          end
+        end
+        object edtLlaveConfirma: TEdit
+          Touch.InteractiveGestures = [LongTap, DoubleTap]
+          Align = Top
+          Margins.Top = 10.000000000000000000
+          Position.Y = 156.000000000000000000
+          Size.Width = 368.000000000000000000
+          Size.Height = 46.000000000000000000
+          Size.PlatformDefault = False
+          Password = True
+          TextPrompt = 'Repite la llave nueva'
+        end
+        object edtPassApp: TEdit
+          Touch.InteractiveGestures = [LongTap, DoubleTap]
+          Align = Top
+          Margins.Top = 10.000000000000000000
+          Position.Y = 212.000000000000000000
+          Size.Width = 368.000000000000000000
+          Size.Height = 46.000000000000000000
+          Size.PlatformDefault = False
+          Password = True
+          TextPrompt = 'Contrase'#241'a de la app (para confirmar)'
+        end
+      object btnAplicarLlave: TButton
+        Align = Top
+        Margins.Top = 18.000000000000000000
+        Position.Y = 280.000000000000000000
+        Size.Width = 368.000000000000000000
+        Size.Height = 48.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 4
+        Text = 'Cambiar y re-encriptar'
+        OnClick = btnAplicarLlaveClick
+      end
+      object btnCancelarLlave: TButton
+        Align = Top
+        Margins.Top = 10.000000000000000000
+        Position.Y = 340.000000000000000000
+        Size.Width = 368.000000000000000000
+        Size.Height = 44.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 5
+        Text = 'Cancelar'
+        OnClick = btnCancelarLlaveClick
+      end
+      object lblLlaveEstado: TLabel
+        Align = Top
+        StyledSettings = [Family, Size, Style]
+        Margins.Top = 12.000000000000000000
+        Position.Y = 396.000000000000000000
+        Size.Width = 368.000000000000000000
+        Size.Height = 60.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.FontColor = xFF5B9BFF
+        TextSettings.HorzAlign = Center
+        TextSettings.VertAlign = Leading
+        TextSettings.WordWrap = True
+        TabOrder = 6
+      end
+    end
+  end
+  object layRecuperar: TLayout
+    Align = Client
+    Size.Width = 400.000000000000000000
+    Size.Height = 720.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 7
+    Visible = False
+    object recEncRec: TRectangle
+      Align = Top
+      Fill.Color = xFF173A7A
+      Padding.Left = 16.000000000000000000
+      Padding.Top = 10.000000000000000000
+      Padding.Right = 16.000000000000000000
+      Padding.Bottom = 10.000000000000000000
+      Size.Width = 400.000000000000000000
+      Size.Height = 60.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      object lblTituloRec: TLabel
+        Align = Client
+        StyledSettings = [Family, Style]
+        Size.Width = 368.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 19.000000000000000000
+        TextSettings.FontColor = claWhite
+        Text = 'Recuperar contrase'#241'a'
+        TabOrder = 0
+      end
+    end
+    object vsbRec: TVertScrollBox
+      Align = Client
+      Padding.Left = 16.000000000000000000
+      Padding.Top = 8.000000000000000000
+      Padding.Right = 16.000000000000000000
+      Padding.Bottom = 16.000000000000000000
+      Size.Width = 400.000000000000000000
+      Size.Height = 660.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object lblRecInfo: TLabel
+        Align = Top
+        StyledSettings = [Family, Size, Style]
+        Margins.Top = 8.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 368.000000000000000000
+        Size.Height = 70.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.FontColor = xFF9A9AA2
+        TextSettings.VertAlign = Leading
+        TextSettings.WordWrap = True
+        Text = 'Escribe el c'#243'digo de recuperaci'#243'n que te dio la app (por ejemplo ABCD-EFGH-JKLM-NPQR) y elige una contrase'#241'a nueva.'
+        TabOrder = 0
+      end
+      object edtUsuarioRec: TEdit
+        Touch.InteractiveGestures = [LongTap, DoubleTap]
+        Align = Top
+        Margins.Top = 10.000000000000000000
+        Position.Y = 90.000000000000000000
+        Size.Width = 368.000000000000000000
+        Size.Height = 46.000000000000000000
+        Size.PlatformDefault = False
+        TextPrompt = 'Usuario'
+      end
+      object edtCodigoRec: TEdit
+        Touch.InteractiveGestures = [LongTap, DoubleTap]
+        Align = Top
+        Margins.Top = 10.000000000000000000
+        Position.Y = 146.000000000000000000
+        Size.Width = 368.000000000000000000
+        Size.Height = 46.000000000000000000
+        Size.PlatformDefault = False
+        TextPrompt = 'C'#243'digo de recuperaci'#243'n'
+      end
+      object edtPassNueva: TEdit
+        Touch.InteractiveGestures = [LongTap, DoubleTap]
+        Align = Top
+        Margins.Top = 10.000000000000000000
+        Position.Y = 202.000000000000000000
+        Size.Width = 368.000000000000000000
+        Size.Height = 46.000000000000000000
+        Size.PlatformDefault = False
+        Password = True
+        TextPrompt = 'Contrase'#241'a nueva'
+        object PasswordEditButton3: TPasswordEditButton
+          CanFocus = False
+          Cursor = crArrow
+          Size.Width = 34.000000000000000000
+          Size.Height = 42.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+        end
+      end
+      object edtPassConfirma: TEdit
+        Touch.InteractiveGestures = [LongTap, DoubleTap]
+        Align = Top
+        Margins.Top = 10.000000000000000000
+        Position.Y = 258.000000000000000000
+        Size.Width = 368.000000000000000000
+        Size.Height = 46.000000000000000000
+        Size.PlatformDefault = False
+        Password = True
+        TextPrompt = 'Repite la contrase'#241'a nueva'
+      end
+      object btnRecuperar: TButton
+        Align = Top
+        Margins.Top = 18.000000000000000000
+        Position.Y = 330.000000000000000000
+        Size.Width = 368.000000000000000000
+        Size.Height = 48.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 5
+        Text = 'Cambiar contrase'#241'a'
+        OnClick = btnRecuperarClick
+      end
+      object btnCancelarRec: TButton
+        Align = Top
+        Margins.Top = 10.000000000000000000
+        Position.Y = 390.000000000000000000
+        Size.Width = 368.000000000000000000
+        Size.Height = 44.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 6
+        Text = 'Volver'
+        OnClick = btnCancelarRecClick
+      end
+      object lblRecEstado: TLabel
+        Align = Top
+        StyledSettings = [Family, Size, Style]
+        Margins.Top = 12.000000000000000000
+        Position.Y = 446.000000000000000000
+        Size.Width = 368.000000000000000000
+        Size.Height = 60.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.FontColor = xFFFF6B6B
+        TextSettings.HorzAlign = Center
+        TextSettings.VertAlign = Leading
+        TextSettings.WordWrap = True
+        TabOrder = 7
+      end
+    end
+  end
+  object recPedir: TRectangle
+    Align = Contents
+    Fill.Color = xCC000000
+    Size.Width = 400.000000000000000000
+    Size.Height = 720.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    Visible = False
+    object recPedirCard: TRectangle
+      Align = Center
+      Fill.Color = xFF1C1C1F
+      Padding.Left = 20.000000000000000000
+      Padding.Top = 20.000000000000000000
+      Padding.Right = 20.000000000000000000
+      Padding.Bottom = 20.000000000000000000
+      Size.Width = 330.000000000000000000
+      Size.Height = 424.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Color = xFF8E6CFF
+      XRadius = 16.000000000000000000
+      YRadius = 16.000000000000000000
+      object lblPedirTit: TLabel
+        Align = Top
+        StyledSettings = [Family]
+        Position.X = 20.000000000000000000
+        Position.Y = 20.000000000000000000
+        Size.Width = 290.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 19.000000000000000000
+        TextSettings.FontColor = claWhite
+        Text = 'Llave privada'
+        TabOrder = 0
+      end
+      object lblPedirSub: TLabel
+        Align = Top
+        StyledSettings = [Family, Size, Style]
+        Margins.Top = 4.000000000000000000
+        Position.X = 20.000000000000000000
+        Position.Y = 54.000000000000000000
+        Size.Width = 290.000000000000000000
+        Size.Height = 44.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.FontColor = xFF9A9AA2
+        TextSettings.VertAlign = Leading
+        TextSettings.WordWrap = True
+        Text = 'Escribe la llave privada.'
+        TabOrder = 1
+      end
+      object edtPedirLlave: TEdit
+        Touch.InteractiveGestures = [LongTap, DoubleTap]
+        Align = Top
+        Margins.Top = 10.000000000000000000
+        Position.X = 20.000000000000000000
+        Position.Y = 108.000000000000000000
+        Size.Width = 290.000000000000000000
+        Size.Height = 46.000000000000000000
+        Size.PlatformDefault = False
+        Password = True
+        TabOrder = 2
+        TextPrompt = 'Llave privada'
+        OnKeyDown = edtPedirLlaveKeyDown
+        object PasswordEditButton4: TPasswordEditButton
+          CanFocus = False
+          Cursor = crArrow
+          Size.Width = 34.000000000000000000
+          Size.Height = 42.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+        end
+      end
+      object chkVerLlave: TCheckBox
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.X = 20.000000000000000000
+        Position.Y = 156.000000000000000000
+        Size.Width = 290.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 7
+        Text = 'Mostrar llave'
+        OnChange = chkVerLlaveChange
+      end
+      object lblPedirError: TLabel
+        Align = Top
+        StyledSettings = [Family, Size, Style]
+        Margins.Top = 6.000000000000000000
+        Position.X = 20.000000000000000000
+        Position.Y = 160.000000000000000000
+        Size.Width = 290.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.FontColor = xFFFF6B6B
+        TextSettings.HorzAlign = Center
+        TabOrder = 3
+      end
+      object btnPedirOK: TButton
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.X = 20.000000000000000000
+        Position.Y = 190.000000000000000000
+        Size.Width = 290.000000000000000000
+        Size.Height = 46.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 4
+        Text = 'Aceptar'
+        OnClick = btnPedirOKClick
+      end
+      object btnPedirHuella: TButton
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.X = 20.000000000000000000
+        Position.Y = 244.000000000000000000
+        Size.Width = 290.000000000000000000
+        Size.Height = 46.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 5
+        Text = 'Usar huella'
+        OnClick = btnPedirHuellaClick
+      end
+      object btnPedirCancelar: TButton
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.X = 20.000000000000000000
+        Position.Y = 298.000000000000000000
+        Size.Width = 290.000000000000000000
+        Size.Height = 46.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 6
+        Text = 'Cancelar'
+        OnClick = btnPedirCancelarClick
+      end
+    end
+  end
+  object tmrBloqueo: TTimer
+    Enabled = False
+    OnTimer = tmrBloqueoTimer
+    Left = 24
+    Top = 660
+  end
+end
